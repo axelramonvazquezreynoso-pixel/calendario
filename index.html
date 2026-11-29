@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi niña linda ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #fff7f9;
+      --bg-bottom: #fdeef2;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-locked: rgba(255, 245, 248, 0.72);
+      --primary: #c95d7b;
+      --primary-dark: #9e3d59;
+      --accent-gold: #d4a359;
+      --text-main: #4a353d;
+      --text-soft: #7d616b;
+      --shadow-soft: 0 10px 25px rgba(201, 93, 123, 0.12);
+      --shadow-hover: 0 14px 30px rgba(201, 93, 123, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 4rem;
+    }
+
+    /* Partículas flotantes suaves */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #f3cf8a 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.6);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Decoración floral en esquinas */
+    .corner-floral {
+      position: fixed;
+      width: 150px;
+      height: 150px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    .corner-tl { top: -15px; left: -15px; }
+    .corner-br { bottom: -15px; right: -15px; transform: rotate(180deg); }
+
+    header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2.8rem 1.2rem 1.8rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .subtitle-top {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      margin-bottom: 0.8rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 6vw, 3.4rem);
+      color: var(--primary-dark);
+      line-height: 1.1;
+      margin-bottom: 0.7rem;
+    }
+
+    .intro-text {
+      font-size: 1rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Cuadrícula de 24 días */
+    .calendar-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 1.1rem;
+      max-width: 960px;
+      margin: 1rem auto 0;
+      padding: 0 1.2rem;
+    }
+
+    @media (min-width: 768px) {
+      .calendar-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    .day-card {
+      aspect-ratio: 1 / 1.08;
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1.5px solid rgba(201, 93, 123, 0.2);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, background 0.28s ease;
+      padding: 0.8rem;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      user-select: none;
+    }
+
+    .day-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .day-card.locked {
+      background: var(--card-locked);
+      border-style: dashed;
+      border-color: rgba(201, 93, 123, 0.28);
+    }
+
+    .day-card.opened {
+      background: linear-gradient(145deg, #fff 0%, #fff0f4 100%);
+      border-color: var(--accent-gold);
+    }
+
+    .day-card.special-24 {
+      background: linear-gradient(145deg, #fff8eb 0%, #ffe6ee 100%);
+      border: 2px solid var(--accent-gold);
+    }
+
+    .day-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .day-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 0.25rem;
+    }
+
+    .day-icon {
+      margin-top: 0.55rem;
+      width: 24px;
+      height: 24px;
+      color: var(--primary);
+      opacity: 0.85;
+    }
+
+    .day-card.locked .day-icon {
+      color: #b89aa4;
+    }
+
+    .badge-status {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+    }
+
+    /* Modal / Tarjeta abierta */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 53, 61, 0.45);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff8fa 100%);
+      border-radius: 28px;
+      max-width: 440px;
+      width: 100%;
+      padding: 2.2rem 1.8rem 1.9rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 22px 50px rgba(158, 61, 89, 0.25);
+      border: 1.5px solid rgba(212, 163, 89, 0.45);
+      transform: scale(0.9) translateY(15px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #fdf0f4;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: #f8dce5;
+    }
+
+    .modal-flower {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 0.8rem;
+    }
+
+    .modal-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .modal-body {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 1.3rem;
+      white-space: pre-line;
+    }
+
+    .modal-coupon {
+      background: #fff4f7;
+      border: 1.5px dashed var(--primary);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-footer-sign {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text-soft);
+    }
+
+    /* Toast de aviso cuando está bloqueado */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(158, 61, 89, 0.35);
+      z-index: 200;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sparkles" id="sparkles"></div>
+
+  <!-- Ilustraciones florales decorativas en SVG -->
+  <svg class="corner-floral corner-tl" viewBox="0 0 200 200" fill="none">
+    <path d="M20,140 C40,90 90,40 150,25" stroke="#d4a359" stroke-width="2" stroke-linecap="round"/>
+    <path d="M65,85 C45,55 60,25 85,45 C95,20 125,35 105,65 C130,75 110,105 85,88 Z" fill="#f7cad6" opacity="0.85"/>
+    <circle cx="88" cy="63" r="6" fill="#e5a95c"/>
+    <path d="M115,45 C120,25 140,25 142,45 C135,55 122,55 115,45 Z" fill="#f2a7bc"/>
+  </svg>
+
+  <svg class="corner-floral corner-br" viewBox="0 0 200 200" fill="none">
+    <path d="M20,140 C40,90 90,40 150,25" stroke="#d4a359" stroke-width="2" stroke-linecap="round"/>
+    <path d="M65,85 C45,55 60,25 85,45 C95,20 125,35 105,65 C130,75 110,105 85,88 Z" fill="#f7cad6" opacity="0.85"/>
+    <circle cx="88" cy="63" r="6" fill="#e5a95c"/>
+  </svg>
+
+  <header>
+    <span class="subtitle-top">Diciembre • 24 Días Contigo</span>
+    <h1>Para mi niña linda ✨</h1>
+    <p class="intro-text">
+      prepare este pequeño regalo para ti amor, espero y t guste mucho, t amooooooooo
+    </p>
+  </header>
+
+  <main class="calendar-grid" id="calendarGrid"></main>
+
+  <footer>
+    Hecho con mucho cariño para ti • Tu Canelita 🌷
+  </footer>
+
+  <!-- Modal de contenido del día -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <button class="close-btn" id="closeModal" aria-label="Cerrar">✕</button>
+      <div class="modal-flower" id="modalFlower"></div>
+      <div class="modal-date" id="modalDate">1 de Diciembre</div>
+      <h2 class="modal-title" id="modalTitle">Título</h2>
+      <p class="modal-body" id="modalBody">Mensaje</p>
+      <div class="modal-coupon" id="modalCoupon" style="display: none;"></div>
+      <div class="modal-footer-sign">Con cariño, Tu Canelita ✨</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // SVGs de flores (Tulipán, Lirio, Loto, Ranúnculo)
+    const flowerSVGs = [
+      // Tulipán
+      `<svg viewBox="0 0 64 64" fill="none"><path d="M32 58V34" stroke="#7aa874" stroke-width="3" stroke-linecap="round"/><path d="M32 46C24 46 20 38 20 38C26 38 32 42 32 46Z" fill="#8fbc88"/><path d="M20 22C20 12 27 8 32 14C37 8 44 12 44 22C44 31 38 36 32 36C26 36 20 31 20 22Z" fill="#e87a98"/><path d="M26 20C28 11 36 11 38 20C38 29 35 35 32 35C29 35 26 29 26 20Z" fill="#f49fb6"/></svg>`,
+      // Lirio
+      `<svg viewBox="0 0 64 64" fill="none"><path d="M32 10C35 20 42 24 52 24C43 29 39 36 42 46C34 40 28 40 20 46C23 36 19 29 10 24C20 24 27 20 32 10Z" fill="#f7c1d0"/><path d="M32 16C34 23 39 26 45 26C39 29 36 34 38 41C33 37 29 37 24 41C26 34 23 29 17 26C23 26 28 23 32 16Z" fill="#fff0f4"/><circle cx="32" cy="28" r="3.5" fill="#e5a95c"/></svg>`,
+      // Flor de Loto
+      `<svg viewBox="0 0 64 64" fill="none"><path d="M32 14C37 22 39 32 32 42C25 32 27 22 32 14Z" fill="#e87a98"/><path d="M22 20C28 25 30 34 28 42C20 38 18 28 22 20Z" fill="#f49fb6"/><path d="M42 20C36 25 34 34 36 42C44 38 46 28 42 20Z" fill="#f49fb6"/><path d="M14 28C22 30 26 36 26 43C18 42 13 35 14 28Z" fill="#fad2de"/><path d="M50 28C42 30 38 36 38 43C46 42 51 35 50 28Z" fill="#fad2de"/></svg>`,
+      // Ranúnculo
+      `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="18" fill="#f7c1d0"/><circle cx="32" cy="32" r="13" fill="#f29cb4"/><circle cx="32" cy="32" r="8" fill="#e57796"/><circle cx="32" cy="32" r="3.5" fill="#d4a359"/></svg>`
+    ];
+
+    // Contenido de los 24 días
+    const adventDays = [
+      { day: 1, title: "Día 1", body: "Sorpresa del día 1 ✨", coupon: "" },
+      { day: 2, title: "Día 2", body: "Sorpresa del día 2 ✨", coupon: "" },
+      { day: 3, title: "Día 3", body: "Sorpresa del día 3 ✨", coupon: "" },
+      { day: 4, title: "Día 4", body: "Sorpresa del día 4 ✨", coupon: "" },
+      { day: 5, title: "Día 5", body: "Sorpresa del día 5 ✨", coupon: "" },
+      { day: 6, title: "Día 6", body: "Sorpresa del día 6 ✨", coupon: "" },
+      { day: 7, title: "Día 7", body: "Sorpresa del día 7 ✨", coupon: "" },
+      { day: 8, title: "Día 8", body: "Sorpresa del día 8 ✨", coupon: "" },
+      { day: 9, title: "Día 9", body: "Sorpresa del día 9 ✨", coupon: "" },
+      { day: 10, title: "Día 10", body: "Sorpresa del día 10 ✨", coupon: "" },
+      { day: 11, title: "Día 11", body: "Sorpresa del día 11 ✨", coupon: "" },
+      { day: 12, title: "Día 12", body: "Sorpresa del día 12 ✨", coupon: "" },
+      { day: 13, title: "Día 13", body: "Sorpresa del día 13 ✨", coupon: "" },
+      { day: 14, title: "Día 14", body: "Sorpresa del día 14 ✨", coupon: "" },
+      { day: 15, title: "Día 15", body: "Sorpresa del día 15 ✨", coupon: "" },
+      { day: 16, title: "Día 16", body: "Sorpresa del día 16 ✨", coupon: "" },
+      { day: 17, title: "Día 17", body: "Sorpresa del día 17 ✨", coupon: "" },
+      { day: 18, title: "Día 18", body: "Sorpresa del día 18 ✨", coupon: "" },
+      { day: 19, title: "Día 19", body: "Sorpresa del día 19 ✨", coupon: "" },
+      { day: 20, title: "Día 20", body: "Sorpresa del día 20 ✨", coupon: "" },
+      { day: 21, title: "Día 21", body: "Sorpresa del día 21 ✨", coupon: "" },
+      { day: 22, title: "Día 22", body: "Sorpresa del día 22 ✨", coupon: "" },
+      { day: 23, title: "Día 23", body: "Sorpresa del día 23 ✨", coupon: "" },
+      { day: 24, title: "Nochebuena ✨", body: "Sorpresa especial del día 24 ✨", coupon: "" }
+    ];
+
+    const grid = document.getElementById('calendarGrid');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const closeModalBtn = document.getElementById('closeModal');
+    const toast = document.getElementById('toast');
+
+    // Modo vista previa oculto vía URL (?preview=true)
+    const urlParams = new URLSearchParams(window.location.search);
+    const isPreview = urlParams.get('preview') === 'true';
+
+    // Guardar días abiertos en el navegador
+    const openedDays = JSON.parse(localStorage.getItem('naza_advent_opened') || '[]');
+
+    function isDayUnlocked(dayNumber) {
+      if (isPreview) return true;
+      const now = new Date();
+      const month = now.getMonth(); // 11 = Diciembre
+      const date = now.getDate();
+      return (month === 11 && date >= dayNumber);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function openDayModal(item) {
+      document.getElementById('modalFlower').innerHTML = flowerSVGs[(item.day - 1) % flowerSVGs.length];
+      document.getElementById('modalDate').textContent = `${item.day} de Diciembre`;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalBody').textContent = item.body;
+
+      const couponEl = document.getElementById('modalCoupon');
+      if (item.coupon && item.coupon.trim() !== "") {
+        couponEl.textContent = item.coupon;
+        couponEl.style.display = 'block';
+      } else {
+        couponEl.style.display = 'none';
+      }
+
+      modalOverlay.classList.add('active');
+
+      if (!isPreview && !openedDays.includes(item.day)) {
+        openedDays.push(item.day);
+        localStorage.setItem('naza_advent_opened', JSON.stringify(openedDays));
+        renderCalendar();
+      }
+    }
+
+    function renderCalendar() {
+      grid.innerHTML = '';
+      adventDays.forEach((item) => {
+        const unlocked = isDayUnlocked(item.day);
+        const opened = openedDays.includes(item.day);
+
+        const card = document.createElement('div');
+        card.className = 'day-card';
+        if (!unlocked) card.classList.add('locked');
+        if (opened && unlocked) card.classList.add('opened');
+        if (item.day === 24) card.classList.add('special-24');
+
+        const statusBadge = unlocked
+          ? (opened ? '✨' : '🌸')
+          : '🔒';
+
+        const iconSvg = unlocked
+          ? `<svg class="day-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`
+          : `<svg class="day-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+
+        card.innerHTML = `
+          <span class="badge-status">${statusBadge}</span>
+          <span class="day-number">${item.day}</span>
+          <span class="day-label">Dic</span>
+          ${iconSvg}
+        `;
+
+        card.addEventListener('click', () => {
+          if (unlocked) {
+            openDayModal(item);
+          } else {
+            showToast(`Todavía no es momento ✨ Espera al ${item.day} de diciembre`);
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    closeModalBtn.addEventListener('click', () => {
+      modalOverlay.classList.remove('active');
+    });
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('active');
+      }
+    });
+
+    // Generar partículas brillantes flotantes
+    const sparklesContainer = document.getElementById('sparkles');
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = `${Math.random() * 100}%`;
+      s.style.animationDuration = `${8 + Math.random() * 10}s`;
+      s.style.animationDelay = `${Math.random() * 8}s`;
+      sparklesContainer.appendChild(s);
+    }
+
+    renderCalendar();
+  </script>
+</body>
+</html>
