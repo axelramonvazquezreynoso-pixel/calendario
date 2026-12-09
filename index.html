@@ -38,7 +38,6 @@
       padding-bottom: 4rem;
     }
 
-    /* Partículas flotantes suaves */
     .sparkles {
       position: fixed;
       inset: 0;
@@ -58,23 +57,12 @@
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(100vh) scale(0.6);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.8;
-      }
-      80% {
-        opacity: 0.6;
-      }
-      100% {
-        transform: translateY(-10vh) scale(1.2);
-        opacity: 0;
-      }
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
 
-    /* Decoración floral en esquinas */
     .corner-floral {
       position: fixed;
       width: 150px;
@@ -126,7 +114,6 @@
       margin: 0 auto;
     }
 
-    /* Cuadrícula de 24 días */
     .calendar-grid {
       position: relative;
       z-index: 2;
@@ -221,7 +208,7 @@
       color: var(--accent-gold);
     }
 
-    /* Modal / Tarjeta abierta */
+    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -247,7 +234,7 @@
       border-radius: 28px;
       max-width: 480px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
       padding: 2.2rem 1.8rem 1.9rem;
       text-align: center;
@@ -318,6 +305,412 @@
       text-align: left;
     }
 
+    /* Contador en vivo (Día 5) */
+    .live-counter-box {
+      background: #fff4f7;
+      border: 1.5px solid rgba(201, 93, 123, 0.3);
+      border-radius: 18px;
+      padding: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .live-counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .counter-unit {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0.6rem 0.25rem;
+      box-shadow: 0 4px 12px rgba(201, 93, 123, 0.08);
+    }
+
+    .counter-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .counter-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sobre y Carta estilo Pokémon (Día 6) */
+    .poke-wrapper {
+      margin: 0.5rem 0 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .poke-pack {
+      width: 245px;
+      height: 345px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff9ebb 0%, #c95d7b 45%, #8a2c48 100%);
+      border: 3px solid #f6d379;
+      box-shadow: 0 15px 35px rgba(158, 61, 89, 0.35), inset 0 0 25px rgba(255, 255, 255, 0.35);
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0.9rem;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+
+    .poke-pack:hover {
+      transform: scale(1.03) rotate(-1deg);
+      box-shadow: 0 20px 40px rgba(212, 163, 89, 0.45);
+    }
+
+    .poke-pack::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+      animation: packShine 3.2s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes packShine {
+      0% { transform: translateX(-60%) rotate(15deg); }
+      100% { transform: translateX(60%) rotate(15deg); }
+    }
+
+    .pack-crimp-top, .pack-crimp-bottom {
+      width: 100%;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0px, rgba(255,255,255,0.28) 3px, transparent 3px, transparent 6px);
+      border-radius: 4px;
+    }
+
+    .pack-emblem {
+      background: radial-gradient(circle, #fff8e7 0%, #f6d379 100%);
+      border: 2px solid #9e3d59;
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #8a2c48;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    .pack-center-art {
+      text-align: center;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .pack-center-art .big-star {
+      font-size: 3.3rem;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(246, 211, 121, 0.7));
+      animation: pulseStar 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .pack-tap-hint {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .poke-pack.ripping {
+      animation: packRip 0.65s forwards ease-in;
+    }
+
+    @keyframes packRip {
+      0% { transform: scale(1); opacity: 1; }
+      40% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+      100% { transform: scale(0.75) translateY(-30px); opacity: 0; }
+    }
+
+    .tcg-card {
+      display: none;
+      width: 100%;
+      max-width: 315px;
+      background: linear-gradient(145deg, #fce39c 0%, #f5bd5b 35%, #ffe699 70%, #e6a945 100%);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(158, 61, 89, 0.3);
+      position: relative;
+      overflow: hidden;
+      animation: cardReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      text-align: left;
+    }
+
+    .tcg-card.revealed {
+      display: block;
+    }
+
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: scale(0.7) translateY(25px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .tcg-inner {
+      background: linear-gradient(180deg, #fff5f8 0%, #ffe6ee 100%);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      border: 1.5px solid #d49b3b;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tcg-holo {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(255, 223, 236, 0.45) 45%, rgba(255, 245, 190, 0.5) 55%, rgba(255,255,255,0) 80%);
+      background-size: 200% 200%;
+      animation: holoShimmer 4s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes holoShimmer {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .tcg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tcg-stage {
+      font-size: 0.62rem;
+      font-weight: 700;
+      background: #f6d379;
+      color: #6b4410;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .tcg-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .tcg-hp {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #c92a54;
+    }
+
+    .tcg-hp small {
+      font-size: 0.65rem;
+    }
+
+    .tcg-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      border-radius: 10px;
+      border: 3px solid #e5b75c;
+      overflow: hidden;
+      background: #ffdce6;
+      position: relative;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+
+    .tcg-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tcg-subbar {
+      background: linear-gradient(90deg, #f3d285, #fae3a8, #f3d285);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #6b4410;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin: 0.35rem 0 0.55rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tcg-attacks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tcg-attack-row {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 8px;
+      padding: 0.4rem 0.5rem;
+      border: 1px solid rgba(201, 93, 123, 0.18);
+    }
+
+    .tcg-attack-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+    }
+
+    .tcg-attack-desc {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .tcg-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tcg-stat-pill {
+      background: #fff;
+      border-radius: 7px;
+      padding: 0.3rem 0.45rem;
+      font-size: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--text-main);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+    }
+
+    .tcg-stat-pill span:last-child {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .tcg-footer {
+      border-top: 1px solid rgba(201, 93, 123, 0.25);
+      padding-top: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Reproductor MP3 integrado (Día 8) */
+    .songs-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      text-align: left;
+    }
+
+    .song-item-row {
+      background: #fff4f7;
+      border: 1.5px solid rgba(201, 93, 123, 0.22);
+      border-radius: 14px;
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .song-item-row.playing {
+      background: #ffe9f0;
+      border-color: var(--primary);
+    }
+
+    .song-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .song-artist-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .song-title-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .song-play-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(158, 61, 89, 0.25);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .song-play-btn:hover {
+      transform: scale(1.05);
+      opacity: 0.95;
+    }
+
+    .audio-status-note {
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      background: #fff4f7;
+      border: 1px dashed rgba(201, 93, 123, 0.4);
+      border-radius: 12px;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      display: none;
+    }
+
     .modal-coupon {
       background: #fff4f7;
       border: 1.5px dashed var(--primary);
@@ -337,7 +730,6 @@
       margin-top: 0.5rem;
     }
 
-    /* Toast de aviso cuando está bloqueado */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -412,6 +804,96 @@
       <div class="modal-date" id="modalDate">1 de Diciembre</div>
       <h2 class="modal-title" id="modalTitle">Título</h2>
       <p class="modal-body" id="modalBody">Mensaje</p>
+
+      <!-- Contador en vivo (Día 5) -->
+      <div class="live-counter-box" id="liveCounterBox" style="display: none;">
+        <div class="live-counter-grid">
+          <div class="counter-unit">
+            <span class="counter-num" id="cntDays">0</span>
+            <span class="counter-label">Días</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-num" id="cntHours">0</span>
+            <span class="counter-label">Horas</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-num" id="cntMins">0</span>
+            <span class="counter-label">Min</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-num" id="cntSecs">0</span>
+            <span class="counter-label">Seg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sobre Pokémon + Carta Holográfica (Día 6) -->
+      <div class="poke-wrapper" id="pokeWrapper" style="display: none;">
+        <div class="poke-pack" id="pokePack">
+          <div class="pack-crimp-top"></div>
+          <div class="pack-emblem">EDICIÓN ÚNICA ✨</div>
+          <div class="pack-center-art">
+            <span class="big-star">🌟</span>
+            <div style="font-weight:700; font-size:1.1rem; margin-top:0.3rem;">Sobre Misterioso</div>
+            <div style="font-size:0.78rem; opacity:0.9;">Carta Holográfica 1 de 1</div>
+          </div>
+          <div class="pack-tap-hint">Toca para abrir el sobre 👆</div>
+          <div class="pack-crimp-bottom"></div>
+        </div>
+
+        <div class="tcg-card" id="tcgCard">
+          <div class="tcg-inner">
+            <div class="tcg-holo"></div>
+            <div class="tcg-header">
+              <div>
+                <span class="tcg-stage">Única</span>
+                <span class="tcg-name">Naza ✨</span>
+              </div>
+              <div class="tcg-hp"><small>PS</small> ∞ ❤️</div>
+            </div>
+
+            <div class="tcg-photo-frame">
+              <img src="naza.jpg" alt="Mi niña linda" onerror="this.src='https://placehold.co/400x340/ffdce6/9e3d59?text=Pon+aqui+tu+foto+naza.jpg'">
+            </div>
+
+            <div class="tcg-subbar">Tipo: Mi Universo Entero • Origen: Monterrey ✨</div>
+
+            <div class="tcg-attacks">
+              <div class="tcg-attack-row">
+                <div class="tcg-attack-top">
+                  <span>🌸 Sonrisa Letal</span>
+                  <span>999+</span>
+                </div>
+                <div class="tcg-attack-desc">Reinicia por completo mi mal día con solo una foto o un audio suyo.</div>
+              </div>
+              <div class="tcg-attack-row">
+                <div class="tcg-attack-top">
+                  <span>💞 Calma Instantánea</span>
+                  <span>∞</span>
+                </div>
+                <div class="tcg-attack-desc">Quita el estrés y hace que los kilómetros desaparezcan al instante.</div>
+              </div>
+            </div>
+
+            <div class="tcg-stats-grid">
+              <div class="tcg-stat-pill"><span>✨ Ternura</span><span>100/100</span></div>
+              <div class="tcg-stat-pill"><span>🎙️ Voz bonita</span><span>1000%</span></div>
+              <div class="tcg-stat-pill"><span>👑 Carisma</span><span>MAX</span></div>
+              <div class="tcg-stat-pill"><span>💘 Mi amor</span><span>Infinito</span></div>
+            </div>
+
+            <div class="tcg-footer">
+              <span>Debilidad: Ninguna</span>
+              <span>Rareza: ★★★ Secreta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de canciones MP3 (Día 8) -->
+      <div class="songs-list-box" id="songsListBox" style="display: none;"></div>
+      <div class="audio-status-note" id="audioStatusNote"></div>
+
       <div class="modal-coupon" id="modalCoupon" style="display: none;"></div>
       <div class="modal-footer-sign">Con cariño, para mi universo entero ❤️</div>
     </div>
@@ -420,62 +902,186 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // SVGs de flores (Tulipán, Lirio, Loto, Ranúnculo)
+    const START_DATE = new Date('2026-05-27T20:00:00');
+
     const flowerSVGs = [
-      // Tulipán
       `<svg viewBox="0 0 64 64" fill="none"><path d="M32 58V34" stroke="#7aa874" stroke-width="3" stroke-linecap="round"/><path d="M32 46C24 46 20 38 20 38C26 38 32 42 32 46Z" fill="#8fbc88"/><path d="M20 22C20 12 27 8 32 14C37 8 44 12 44 22C44 31 38 36 32 36C26 36 20 31 20 22Z" fill="#e87a98"/><path d="M26 20C28 11 36 11 38 20C38 29 35 35 32 35C29 35 26 29 26 20Z" fill="#f49fb6"/></svg>`,
-      // Lirio
       `<svg viewBox="0 0 64 64" fill="none"><path d="M32 10C35 20 42 24 52 24C43 29 39 36 42 46C34 40 28 40 20 46C23 36 19 29 10 24C20 24 27 20 32 10Z" fill="#f7c1d0"/><path d="M32 16C34 23 39 26 45 26C39 29 36 34 38 41C33 37 29 37 24 41C26 34 23 29 17 26C23 26 28 23 32 16Z" fill="#fff0f4"/><circle cx="32" cy="28" r="3.5" fill="#e5a95c"/></svg>`,
-      // Flor de Loto
       `<svg viewBox="0 0 64 64" fill="none"><path d="M32 14C37 22 39 32 32 42C25 32 27 22 32 14Z" fill="#e87a98"/><path d="M22 20C28 25 30 34 28 42C20 38 18 28 22 20Z" fill="#f49fb6"/><path d="M42 20C36 25 34 34 36 42C44 38 46 28 42 20Z" fill="#f49fb6"/><path d="M14 28C22 30 26 36 26 43C18 42 13 35 14 28Z" fill="#fad2de"/><path d="M50 28C42 30 38 36 38 43C46 42 51 35 50 28Z" fill="#fad2de"/></svg>`,
-      // Ranúnculo
       `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="18" fill="#f7c1d0"/><circle cx="32" cy="32" r="13" fill="#f29cb4"/><circle cx="32" cy="32" r="8" fill="#e57796"/><circle cx="32" cy="32" r="3.5" fill="#d4a359"/></svg>`
     ];
 
-    // Contenido de los 24 días
+    const day8Songs = [
+      { artist: "Hombres G", song: "Te quiero", src: "te-quiero.mp3" },
+      { artist: "Luis Miguel", song: "Contigo a la distancia", src: "contigo-a-la-distancia.mp3" },
+      { artist: "Junior H", song: "Nací para amarte", src: "naci-para-amarte.mp3" },
+      { artist: "Sebastián Yatra", song: "No hay nadie más", src: "no-hay-nadie-mas.mp3" },
+      { artist: "José José", song: "Preso", src: "preso.mp3" }
+    ];
+
     const adventDays = [
       { day: 1, title: "Un mes más a mi lado 🌸", body: "Hola mi niña, antes que nada, quería darte las gracias por empezar un mes más a mi lado. Sabes, desde que llegaste a mi vida, todo mejoró, todo lo gris se hizo de color de rosa hay cosas que a veces cuesta poner en palabras, porque siento algo tan bonito y tan real,  q cualquier frase parece quedarse corta, pero hoy mor es 1 de diciembre y quería abrir este calendario contigo escribiéndote una pequeña carta.\n\nSabes durante mucho tiempo los días podían sentirse iguales, como si pasaran uno tras otro se sentian tan pesados, con rutinas pesadas, cansancio, dudas o momentos en los que simplemente hacía falta algo que iluminara mis dias. Y entonces llegaste tú. No llegaste haciendo ruido ni prometiendo imposibles vacíos; llegaste con tu forma de ser, con tu voz, con tu risa, con esa presencia tan tuya que logró cambiar por completo la manera en la que miro mis días. Donde antes había gris, empezaste a poner luz. Donde antes había monotonía, pusiste ganas, ilusión y motivos para sonreír sin que nadie te lo pidiera.\n\nGracias por cada mes q hemos estado juntos, por cada conversación que se alarga más de lo planeado, por los mensajes que llegan en el momento exacto y por hacerme sentir que tengo un lugar seguro y especial contigo. Me encanta cómo logras tranquilizarme cuando el día viene pesado o cuando la cabeza ya no puede mas. A veces basta con escucharte o leerte para que todo vuelva a acomodarse un poco mejor. Es increíble cómo una tu logras todo eso en mi, logras que con un mensaje tuyo pueda sentirme tranquilo amor.\n\nTambién quiero agradecerte por la paciencia, por el cariño y por la confianza que hemos ido construyendo. Sé que no todo en la vida es perfecto y que a veces la distancia puede sentirse pesada pq a mi a veces m dan ganas de tenerte enfrente en ese mismo segundo, pero incluso con kilómetros de por medio, siento que estamos cerca cuando nos hablamos y nos acompañamos. Y siento q la distancia no nos impide nada, al contrario, hace que valore todavía más cada palabra, cada llamada, cada rato que dedicamos a estar presentes el uno para el otro. Cada vez que pienso en lo que tenemos, siento una mezcla de paz y de emoción muy difícil de explicar, como cuando sabes que encontraste algo que vale la pena cuidar de verdad...\n\nMe gusta todo de ti: me gusta tu ternura, me gusta cuando te emocionas por algo, me gusta cuando nos reímos de tonterías y también me gusta esa parte tuya que hace que todo se sienta tan unico. Me encanta imaginar detalles para ti, pensar en cosas que te puedan gustar, o pensar en qué sorpresa te sacaría una sonrisa en medio de un día cualquiera. Hacer este calendario de adviento no fue solo armar una página y yia fue una forma de apartar un pedacito de cada día de diciembre para recordarte que estás presente en mi mente y en mi corazón.\n\nDiciembre es un mes especial para mucha gente por las luces, las fiestas, el cierre de año y los deseos que se renuevan, pero para mí este diciembre tiene un sentido distinto porque empieza contigo a mi lado este regalito es para consentirte a mi manera y para recordarte lo importante que eres. Quiero que cada vez que abras un espacio sientas un abrazo a la distancia, un recordatorio de que me importas muchísimo y de que me encantaría seguir sumando meses, recuerdos y momentos contigo.\n\nA veces me pongo a pensar en lo rápido que pasa el tiempo cuando uno está bien, y al mismo tiempo me da alegría mirar atrás y ver todo lo que hemos vivido y construido hasta este punto. Empezar un mes más contigo no es un simple cambio de fecha en el calendario; es seguir eligiendo algo que me hace bien, algo que quiero cuidar, respetar y disfrutar. Quiero seguir conociéndote más, seguir descubriendo qué te gusta, qué te hace reír a carcajadas, qué te da calma en los días difíciles y cómo puedo seguir haciéndote sentir amada y valorada.\n\nNo quiero que este mes pase sin que te quede clarísimo cuánto te amo. Si un día sientes cansancio, estrés o cualquier cosa que te haga sentir cansada, acuérdate de que aquí tienes a alguien que está de tu lado, que se alegra con tus cosas buenas, que te escucha y que de verdad quiere verte feliz.\n\nTe amo muchísimo, mi niña linda, hoy y en cada uno de los días que me preste la vida.", coupon: "" },
       { day: 2, title: "100 razones por las que te amo 🌸", body: "1. Tu cariño. 2. Tus besos. 3. Tu voz. 4. Tu sonrisa. 5. Tu tiempo. 6. Tu amor. 7. Tu sinceridad. 8. Tu forma de escucharme. 9. Tu apoyo. 10. Tu paciencia. 11. Tu lealtad. 12. Tu atención. 13. Tu ternura. 14. Tu presencia. 15. Tu manera de animarme. 16. Cómo me tranquilizas. 17. Tu respeto. 18. La confianza que me das. 19. Tu dulzura. 20. Tu calidez. 21. Tus cuidados. 22. Tus ojos. 23. Tu forma de ser. 24. Tus consejos. 25. Tu consuelo. 26. Tu forma de quererme. 27. Tu fe en mí. 28. Tu fe en nosotros. 29. Cómo me impulsas. 30. Tus palabras bonitas. 31. Tu perdón. 32. Tu corazón tan lindo. 33. Tu bondad. 34. Tu alegría. 35. Tu ayuda. 36. Tu capacidad de entenderme. 37. Tu guía. 38. Tu aceptación. 39. Tu lealtad conmigo. 40. Tu forma de valorarme. 41. Tu presencia en lo pequeño. 42. Tus palabras de calma. 43. Tu tacto tierno. 44. Tus mimos. 45. Tus abrazos cuando más los necesito. 46. Tus detalles sin motivo. 47. Tu risa. 48. Tu sentido del humor. 49. Tu luz. 50. Tu fuerza cuando estoy débil. 51. Tu calma cuando la cabeza ya no puede más. 52. Tu mano firme. 53. Tu hombro. 54. Cómo me animas cuando dudo de mí. 55. Cómo celebras mis cosas buenas. 56. Tu paciencia con mis defectos. 57. Tu sinceridad, incluso cuando cuesta. 58. Tu forma de abrirte conmigo. 59. Tus sueños. 60. Tus metas. 61. Tu manera de comunicarte. 62. Tu lealtad pase lo que pase. 63. Cómo me tranquilizas cuando pienso de más. 64. Tu honestidad con lo que sientes. 65. Tu constancia. 66. Tu compromiso. 67. Tu esfuerzo. 68. Tus sorpresas. 69. Tu dedicación. 70. Tu calma en los días pesados. 71. Tu ánimo en los días difíciles. 72. Tu decisión de apostar por nosotros. 73. Tus ganas de crecer. 74. Tu respeto por mis límites. 75. Tu confianza en mí. 76. Tu fidelidad. 77. Tu forma de hacer equipo conmigo. 78. Tu comprensión. 79. Tu entusiasmo por lo que viene. 80. Tu lealtad a lo nuestro. 81. Lo bien que me haces sentir. 82. Cómo me incluyes en tu mundo. 83. Cómo cuidas nuestro amor. 84. Tu manera de hacerme sentir especial. 85. Tu compañía incluso en silencio. 86. Cómo vuelves a elegirme. 87. Pensar en mí aunque estemos lejos. 88. Soñar conmigo. 89. Tu respeto incluso cuando no pensamos igual. 90. Tu calma en mis tormentas. 91. Tu manera de hacerme reír. 92. Cómo me haces sentir tranquilo amor. 93. Tu amor en cada etapa. 94. Cómo me sostienes cuando viene algo difícil. 95. Tu fuerza cuando me siento cansado. 96. Tu corazón tierno. 97. Tu empeño por lo nuestro. 98. El tiempo que me dedicas. 99. Tu cercanía aunque haya distancia. 100. Tú, mi niña linda, hoy y siempre.", coupon: "" },
       { day: 3, title: "Día 3 🎟️", body: "Hoy es el tercer día y hoy toca un cupón amor.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por Robux para mi niña linda." },
       { day: 4, title: "Día 4 🎟️", body: "Hoy es el cuarto día y hoy toca otro cupón amor, para que pongas tu perfil bien bonito.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por una deco para mi niña linda." },
-      { day: 5, title: "Día 5", body: "Sorpresa del día 5 ✨", coupon: "" },
-      { day: 6, title: "Día 6", body: "Sorpresa del día 6 ✨", coupon: "" },
-      { day: 7, title: "Día 7", body: "Sorpresa del día 7 ✨", coupon: "" },
-      { day: 8, title: "Día 8", body: "Sorpresa del día 8 ✨", coupon: "" },
-      { day: 9, title: "Día 9", body: "Sorpresa del día 9 ✨", coupon: "" },
-      { day: 10, title: "Día 10", body: "Sorpresa del día 10 ✨", coupon: "" },
-      { day: 11, title: "Día 11", body: "Sorpresa del día 11 ✨", coupon: "" },
-      { day: 12, title: "Día 12", body: "Sorpresa del día 12 ✨", coupon: "" },
-      { day: 13, title: "Día 13", body: "Sorpresa del día 13 ✨", coupon: "" },
-      { day: 14, title: "Día 14", body: "Sorpresa del día 14 ✨", coupon: "" },
-      { day: 15, title: "Día 15", body: "Sorpresa del día 15 ✨", coupon: "" },
-      { day: 16, title: "Día 16", body: "Sorpresa del día 16 ✨", coupon: "" },
-      { day: 17, title: "Día 17", body: "Sorpresa del día 17 ✨", coupon: "" },
-      { day: 18, title: "Día 18", body: "Sorpresa del día 18 ✨", coupon: "" },
-      { day: 19, title: "Día 19", body: "Sorpresa del día 19 ✨", coupon: "" },
-      { day: 20, title: "Día 20", body: "Sorpresa del día 20 ✨", coupon: "" },
-      { day: 21, title: "Día 21", body: "Sorpresa del día 21 ✨", coupon: "" },
-      { day: 22, title: "Día 22", body: "Sorpresa del día 22 ✨", coupon: "" },
-      { day: 23, title: "Día 23", body: "Sorpresa del día 23 ✨", coupon: "" },
-      { day: 24, title: "Nochebuena ✨", body: "Sorpresa especial del día 24 ✨", coupon: "" }
+      { day: 5, title: "Cada segundo contigo ✨", body: "Cada segundo que pasa es un recuerdo nuevo contigo,gracias x estar a mi lado ti amo mi niña", hasCounter: true, coupon: "" },
+      { day: 6, title: "Carta Edición Limitada ✨", body: "Hoy te tocó un sobre especial. Ábrelo para ver la carta más rara de toda mi colección:", hasPokePack: true, coupon: "" },
+      { day: 7, title: "Si estuvieras aquí ahorita mismo 🌸", body: "Si no hubiera kilómetros entre nosotros hoy, empezaríamos el día sin prisas, platicando de cualquier tontería mientras nos reímos, escucharíamos nuestra música favorita y te abrazaría fuerte para recordarte lo mucho que te quiero.", coupon: "" },
+      { day: 8, title: "te amo", body: "Cada canción me recuerda a ti de una forma distinta:", hasSongsList: true, coupon: "" },
+      { day: 9, title: "Hoy mandas tú 🎟️", body: "Hoy el plan lo eliges tú de principio a fin: lo que jugamos, lo que vemos o de lo que quieras platicar.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por una noche donde tú decides todo el plan." },
+      { day: 10, title: "Un recordatorio bonito ✨", body: "Aunque estemos lejos, sigues siendo mi lugar favorito al final de cada día. Gracias por siempre estar.", coupon: "" },
+      { day: 11, title: "Mi persona favorita 🌷", body: "Me encanta cómo con un mensaje tuyo o escuchar tu voz se me reinicia por completo el ánimo.", coupon: "" },
+      { day: 12, title: "Cita a distancia 🍿", body: "Hoy toca cita virtual: elegimos algo rico para cenar o botana y nos conectamos en llamada como si estuviéramos en la misma mesa.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por una cita de cena + película en llamada." },
+      { day: 13, title: "Eres increíble ✨", body: "Nunca dudes de lo mucho que vales ni de lo orgulloso que me siento de ti cada día.", coupon: "" },
+      { day: 14, title: "Rescate de mal día 🎟️", body: "Guarda este cupón para cualquier momento en que te sientas cansada o estresada; en cuanto me lo mandes dejo todo para estar contigo.", coupon: "🎟️ CUPÓN ESPECIAL: Llamada de emergencia y mimos infinitos a distancia." },
+      { day: 15, title: "Mitad de diciembre 🌸", body: "Ya vamos a la mitad del mes y cada día que pasa me confirmo más que coincidir contigo fue lo mejor de este año.", coupon: "" },
+      { day: 16, title: "Reto 1v1 🎮", body: "Hoy toca revancha o partida juntos. Si ganas tú, me toca consentirte con lo que pidas.", coupon: "" },
+      { day: 17, title: "DJ de la noche 🎶", body: "Esta noche tú tienes el control total de la música que escuchemos juntos.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por ser la DJ oficial toda la noche." },
+      { day: 18, title: "Cuando pesen los kilómetros 💫", body: "Si hoy la distancia se siente un poquito pesada, acuérdate de que cada día que pasa es un día menos para poder verte en persona.", coupon: "" },
+      { day: 19, title: "Tu sonrisa ✨", body: "De todas las cosas bonitas que existen, verte feliz y escuchar tu risa sigue siendo mi favorita.", coupon: "" },
+      { day: 20, title: "Cuenta regresiva 🎄", body: "Ya falta muy poquito para Navidad y para seguir celebrando cada fecha especial a tu lado.", coupon: "" },
+      { day: 21, title: "Antojo sorpresa 🎟️", body: "Porque te mereces que te consientan aunque estemos lejos, hoy tienes un detalle pendiente de mi parte.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por un antojo o detalle sorpresa hasta allá." },
+      { day: 22, title: "Cosas que me recuerdan a ti 🌷", body: "Cualquier canción bonita, las flores, las noches tranquilas y cada vez que veo algo lindo pienso directo en ti.", coupon: "" },
+      { day: 23, title: "Deseo en blanco 🎟️", body: "Este cupón no tiene reglas: pídelo cuando quieras y por lo que tú quieras.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por un deseo libre para mi niña linda." },
+      { day: 24, title: "Nochebuena contigo ✨", body: "Llegamos al día 24, mi niña linda. Gracias por regalarme uno de los años más bonitos de mi vida, por tu cariño, tu paciencia y por hacerme tan feliz. Feliz Nochebuena amor, te amo muchísimo... y prepárate porque el 26 todavía viene tu cumpleaños ❤️", coupon: "" }
     ];
 
     const grid = document.getElementById('calendarGrid');
     const modalOverlay = document.getElementById('modalOverlay');
     const closeModalBtn = document.getElementById('closeModal');
     const toast = document.getElementById('toast');
+    const liveCounterBox = document.getElementById('liveCounterBox');
+    const pokeWrapper = document.getElementById('pokeWrapper');
+    const pokePack = document.getElementById('pokePack');
+    const tcgCard = document.getElementById('tcgCard');
+    const songsListBox = document.getElementById('songsListBox');
+    const audioStatusNote = document.getElementById('audioStatusNote');
 
-    // Modo vista previa oculto vía URL (?preview=true)
     const urlParams = new URLSearchParams(window.location.search);
     const isPreview = urlParams.get('preview') === 'true';
 
-    // Guardar días abiertos en el navegador
-    const openedDays = JSON.parse(localStorage.getItem('naza_advent_opened') || '[]');
+    function getOpenedDays() {
+      try {
+        return JSON.parse(localStorage.getItem('naza_advent_opened') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOpenedDays(days) {
+      try {
+        localStorage.setItem('naza_advent_opened', JSON.stringify(days));
+      } catch (e) {}
+    }
+
+    const openedDays = getOpenedDays();
+    let counterInterval = null;
+    let currentAudio = null;
+    let currentPlayingIndex = null;
+
+    function stopCurrentAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      currentPlayingIndex = null;
+      audioStatusNote.style.display = 'none';
+      audioStatusNote.textContent = '';
+      document.querySelectorAll('.song-item-row').forEach(r => r.classList.remove('playing'));
+      document.querySelectorAll('.song-play-btn').forEach(b => { b.textContent = '▶ Escuchar'; });
+    }
+
+    function updateLiveCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - START_DATE);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cntDays').textContent = days;
+      document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cntMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cntSecs').textContent = String(secs).padStart(2, '0');
+    }
+
+    pokePack.addEventListener('click', () => {
+      if (pokePack.classList.contains('ripping')) return;
+      pokePack.classList.add('ripping');
+      setTimeout(() => {
+        pokePack.style.display = 'none';
+        tcgCard.classList.add('revealed');
+      }, 600);
+    });
+
+    function renderDay8Songs() {
+      songsListBox.innerHTML = '';
+      day8Songs.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'song-item-row';
+
+        const meta = document.createElement('div');
+        meta.className = 'song-meta';
+        meta.innerHTML = `
+          <span class="song-artist-label">En ${item.artist}</span>
+          <span class="song-title-label">${item.song}</span>
+        `;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'song-play-btn';
+        btn.textContent = '▶ Escuchar';
+
+        btn.addEventListener('click', () => {
+          if (currentPlayingIndex === index && currentAudio) {
+            if (currentAudio.paused) {
+              currentAudio.play().catch(() => {});
+              btn.textContent = '⏸ Pausar';
+              row.classList.add('playing');
+            } else {
+              currentAudio.pause();
+              btn.textContent = '▶ Escuchar';
+              row.classList.remove('playing');
+            }
+            return;
+          }
+
+          stopCurrentAudio();
+
+          const audio = new Audio(item.src);
+          currentAudio = audio;
+          currentPlayingIndex = index;
+          btn.textContent = '⏸ Pausar';
+          row.classList.add('playing');
+          audioStatusNote.style.display = 'block';
+          audioStatusNote.textContent = `🎵 Reproduciendo: ${item.song} — ${item.artist}`;
+
+          audio.play().catch(() => {
+            audioStatusNote.style.display = 'block';
+            audioStatusNote.textContent = `🎵 Archivo "${item.src}" listo para sonar en cuanto lo subas a tu carpeta en GitHub.`;
+            btn.textContent = '▶ Escuchar';
+            row.classList.remove('playing');
+            currentAudio = null;
+            currentPlayingIndex = null;
+          });
+
+          audio.addEventListener('ended', () => {
+            stopCurrentAudio();
+          });
+        });
+
+        row.appendChild(meta);
+        row.appendChild(btn);
+        songsListBox.appendChild(row);
+      });
+    }
 
     function isDayUnlocked(dayNumber) {
       if (isPreview) return true;
       const now = new Date();
-      const month = now.getMonth(); // 11 = Diciembre
+      const month = now.getMonth();
       const date = now.getDate();
       return (month === 11 && date >= dayNumber);
     }
@@ -491,10 +1097,36 @@
     }
 
     function openDayModal(item) {
+      stopCurrentAudio();
       document.getElementById('modalFlower').innerHTML = flowerSVGs[(item.day - 1) % flowerSVGs.length];
       document.getElementById('modalDate').textContent = `${item.day} de Diciembre`;
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalBody').textContent = item.body;
+
+      clearInterval(counterInterval);
+      if (item.hasCounter) {
+        liveCounterBox.style.display = 'block';
+        updateLiveCounter();
+        counterInterval = setInterval(updateLiveCounter, 1000);
+      } else {
+        liveCounterBox.style.display = 'none';
+      }
+
+      if (item.hasPokePack) {
+        pokeWrapper.style.display = 'flex';
+        pokePack.style.display = 'flex';
+        pokePack.classList.remove('ripping');
+        tcgCard.classList.remove('revealed');
+      } else {
+        pokeWrapper.style.display = 'none';
+      }
+
+      if (item.hasSongsList) {
+        songsListBox.style.display = 'flex';
+        renderDay8Songs();
+      } else {
+        songsListBox.style.display = 'none';
+      }
 
       const couponEl = document.getElementById('modalCoupon');
       if (item.coupon && item.coupon.trim() !== "") {
@@ -509,9 +1141,15 @@
 
       if (!isPreview && !openedDays.includes(item.day)) {
         openedDays.push(item.day);
-        localStorage.setItem('naza_advent_opened', JSON.stringify(openedDays));
+        saveOpenedDays(openedDays);
         renderCalendar();
       }
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      clearInterval(counterInterval);
+      stopCurrentAudio();
     }
 
     function renderCalendar() {
@@ -553,17 +1191,14 @@
       });
     }
 
-    closeModalBtn.addEventListener('click', () => {
-      modalOverlay.classList.remove('active');
-    });
+    closeModalBtn.addEventListener('click', closeModal);
 
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) {
-        modalOverlay.classList.remove('active');
+        closeModal();
       }
     });
 
-    // Generar partículas brillantes flotantes
     const sparklesContainer = document.getElementById('sparkles');
     for (let i = 0; i < 24; i++) {
       const s = document.createElement('div');
