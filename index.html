@@ -208,7 +208,6 @@
       color: var(--accent-gold);
     }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -305,7 +304,6 @@
       text-align: left;
     }
 
-    /* Contador en vivo (Día 5) */
     .live-counter-box {
       background: #fff4f7;
       border: 1.5px solid rgba(201, 93, 123, 0.3);
@@ -344,7 +342,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Sobre y Carta estilo Pokémon (Día 6) */
     .poke-wrapper {
       margin: 0.5rem 0 1.4rem;
       display: flex;
@@ -633,7 +630,6 @@
       z-index: 2;
     }
 
-    /* Reproductor MP3 integrado (Día 8) */
     .songs-list-box {
       display: flex;
       flex-direction: column;
@@ -768,7 +764,6 @@
 
   <div class="sparkles" id="sparkles"></div>
 
-  <!-- Ilustraciones florales decorativas en SVG -->
   <svg class="corner-floral corner-tl" viewBox="0 0 200 200" fill="none">
     <path d="M20,140 C40,90 90,40 150,25" stroke="#d4a359" stroke-width="2" stroke-linecap="round"/>
     <path d="M65,85 C45,55 60,25 85,45 C95,20 125,35 105,65 C130,75 110,105 85,88 Z" fill="#f7cad6" opacity="0.85"/>
@@ -796,7 +791,6 @@
     Hecho con mucho cariño para ti • Tu Canelita 🌷
   </footer>
 
-  <!-- Modal de contenido del día -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-card">
       <button class="close-btn" id="closeModal" aria-label="Cerrar">✕</button>
@@ -805,7 +799,6 @@
       <h2 class="modal-title" id="modalTitle">Título</h2>
       <p class="modal-body" id="modalBody">Mensaje</p>
 
-      <!-- Contador en vivo (Día 5) -->
       <div class="live-counter-box" id="liveCounterBox" style="display: none;">
         <div class="live-counter-grid">
           <div class="counter-unit">
@@ -827,7 +820,6 @@
         </div>
       </div>
 
-      <!-- Sobre Pokémon + Carta Holográfica (Día 6) -->
       <div class="poke-wrapper" id="pokeWrapper" style="display: none;">
         <div class="poke-pack" id="pokePack">
           <div class="pack-crimp-top"></div>
@@ -856,7 +848,7 @@
               <img src="naza.jpg" alt="Mi niña linda" onerror="this.src='https://placehold.co/400x340/ffdce6/9e3d59?text=Pon+aqui+tu+foto+naza.jpg'">
             </div>
 
-            <div class="tcg-subbar">Tipo: Mi Universo Entero • Origen: Monterrey ✨</div>
+            <div class="tcg-subbar">Tipo: Mi vida entera • Origen: Monterrey ✨</div>
 
             <div class="tcg-attacks">
               <div class="tcg-attack-row">
@@ -864,7 +856,7 @@
                   <span>🌸 Sonrisa Letal</span>
                   <span>999+</span>
                 </div>
-                <div class="tcg-attack-desc">Reinicia por completo mi mal día con solo una foto o un audio suyo.</div>
+                <div class="tcg-attack-desc">Reinicia por completo mi mal día con solo una foto o una llamada suya.</div>
               </div>
               <div class="tcg-attack-row">
                 <div class="tcg-attack-top">
@@ -890,7 +882,6 @@
         </div>
       </div>
 
-      <!-- Lista de canciones MP3 (Día 8) -->
       <div class="songs-list-box" id="songsListBox" style="display: none;"></div>
       <div class="audio-status-note" id="audioStatusNote"></div>
 
@@ -925,8 +916,8 @@
       { day: 3, title: "Día 3 🎟️", body: "Hoy es el tercer día y hoy toca un cupón amor.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por Robux para mi niña linda." },
       { day: 4, title: "Día 4 🎟️", body: "Hoy es el cuarto día y hoy toca otro cupón amor, para que pongas tu perfil bien bonito.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por una deco para mi niña linda." },
       { day: 5, title: "Cada segundo contigo ✨", body: "Cada segundo que pasa es un recuerdo nuevo contigo,gracias x estar a mi lado ti amo mi niña", hasCounter: true, coupon: "" },
-      { day: 6, title: "Carta Edición Limitada ✨", body: "Hoy te tocó un sobre especial. Ábrelo para ver la carta más rara de toda mi colección:", hasPokePack: true, coupon: "" },
-      { day: 7, title: "Si estuvieras aquí ahorita mismo 🌸", body: "Si no hubiera kilómetros entre nosotros hoy, empezaríamos el día sin prisas, platicando de cualquier tontería mientras nos reímos, escucharíamos nuestra música favorita y te abrazaría fuerte para recordarte lo mucho que te quiero.", coupon: "" },
+      { day: 6, title: "Carta Edición Limitada ✨", body: "Hoy te toco un sobre especial. Abrelo para descurbrir que carta te  toca", hasPokePack: true, coupon: "" },
+      { day: 7, title: "Día 7 🎟️", body: "Hoy toca consentirte con un cupón especial para tu perfil.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por Nitro para mi niña linda." },
       { day: 8, title: "te amo", body: "Cada canción me recuerda a ti de una forma distinta:", hasSongsList: true, coupon: "" },
       { day: 9, title: "Hoy mandas tú 🎟️", body: "Hoy el plan lo eliges tú de principio a fin: lo que jugamos, lo que vemos o de lo que quieras platicar.", coupon: "🎟️ CUPÓN ESPECIAL: Válido por una noche donde tú decides todo el plan." },
       { day: 10, title: "Un recordatorio bonito ✨", body: "Aunque estemos lejos, sigues siendo mi lugar favorito al final de cada día. Gracias por siempre estar.", coupon: "" },
